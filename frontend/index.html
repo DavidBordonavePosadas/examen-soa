@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend SOAP y REST</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .card {
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .section-title {
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        #messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+            min-width: 300px;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            border-color: #86b7fe;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">Dashboard de Servicios</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <!-- Área de mensajes -->
+        <div id="messages"></div>
+
+        <!-- SECCIÓN SOAP -->
+        <section id="soap-section" class="mb-5">
+            <h2 class="section-title">Gestión de Matrículas (SOAP)</h2>
+            <div class="row g-4">
+                <!-- Registrar Alumno -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Registrar Alumno</h5>
+                            <form id="form-soap-registrar">
+                                <div class="mb-3">
+                                    <label for="soap-nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="soap-nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="soap-apellido" class="form-label">Apellido</label>
+                                    <input type="text" class="form-control" id="soap-apellido" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="soap-matricula" class="form-label">Matrícula</label>
+                                    <input type="text" class="form-control" id="soap-matricula" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Registrar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eliminar Alumnos por Matrícula -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Eliminar Alumnos por Matrícula</h5>
+                            <p class="card-text text-muted small">Ingrese al menos 2 matrículas separadas por comas.</p>
+                            <form id="form-soap-eliminar">
+                                <div class="mb-3">
+                                    <label for="soap-matriculas-eliminar" class="form-label">Matrículas</label>
+                                    <textarea class="form-control" id="soap-matriculas-eliminar" rows="3" placeholder="Ej: 12345, 67890, 54321" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-danger w-100">Eliminar Lista</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN REST -->
+        <section id="rest-section">
+            <h2 class="section-title">Gestión de Cursos (REST)</h2>
+            <div class="row g-4">
+                <!-- Registrar Curso -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Registrar Curso</h5>
+                            <form id="form-rest-registrar">
+                                <div class="mb-3">
+                                    <label for="rest-nombre-curso" class="form-label">Nombre del Curso</label>
+                                    <input type="text" class="form-control" id="rest-nombre-curso" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="rest-descripcion" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="rest-descripcion" rows="2" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="rest-fecha-inicio" class="form-label">Fecha de Inicio</label>
+                                    <input type="date" class="form-control" id="rest-fecha-inicio" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Registrar Curso</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buscar y Editar Curso -->
+                <div class="col-md-6">
+                    <!-- Formulario de Búsqueda -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Buscar Curso</h5>
+                            <form id="form-rest-buscar">
+                                <div class="mb-3">
+                                    <label for="rest-buscar-nombre" class="form-label">Buscar por Nombre</label>
+                                    <input type="text" class="form-control" id="rest-buscar-nombre">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="rest-buscar-fecha" class="form-label">Buscar por Fecha</label>
+                                    <input type="date" class="form-control" id="rest-buscar-fecha">
+                                </div>
+                                <button type="submit" class="btn btn-info w-100">Buscar</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Edición (inicialmente oculto) -->
+                    <div class="card d-none" id="edit-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Editar Curso</h5>
+                            <div id="search-results" class="alert alert-info"></div>
+                            <form id="form-rest-editar">
+                                <input type="hidden" id="rest-edit-id">
+                                <div class="mb-3">
+                                    <label for="rest-edit-nombre" class="form-label">Nombre del Curso</label>
+                                    <input type="text" class="form-control" id="rest-edit-nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="rest-edit-descripcion" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="rest-edit-descripcion" rows="2" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="rest-edit-fecha" class="form-label">Fecha de Inicio</label>
+                                    <input type="date" class="form-control" id="rest-edit-fecha" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Guardar Cambios</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
